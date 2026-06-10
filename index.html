@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Reloj Estético</title>
+    <style>
+        /* Importamos la misma tipografía elegante */
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap');
+
+        body {
+            background-color: transparent; /* Para que sea transparente en Notion */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Tarjeta crema idéntica a tu barra de progreso */
+        .clock-card {
+            background-color: #ede6dd; /* El tono crema exacto de tu widget */
+            padding: 25px 40px;
+            border-radius: 24px; /* Bordes redondeados estéticos */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            text-align: center;
+            min-width: 280px;
+        }
+
+        /* Estilo para la hora */
+        .time {
+            font-family: 'Instrument Serif', serif; /* La tipografía cursiva/elegante */
+            font-size: 3.5rem;
+            color: #705843; /* El color café oscuro de tus números */
+            margin: 0;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        /* Estilo para la fecha de abajo */
+        .date {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a39081; /* El café clarito de los textos secundarios */
+            margin-top: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-card">
+        <div class="time" id="html-clock">00:00:00</div>
+        <div class="date" id="html-date">Cargando fecha...</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Formatear la hora (HH:MM:SS)
+            let hours = String(now.getHours()).padStart(2, '0');
+            let minutes = String(now.getMinutes()).padStart(2, '0');
+            let seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('html-clock').textContent = `${hours}:${minutes}:${seconds}`;
+            
+            // Formatear la fecha en español
+            const options = { weekday: 'long', day: 'numeric', month: 'short' };
+            let dateText = now.toLocaleDateString('es-ES', options);
+            
+            document.getElementById('html-date').textContent = dateText;
+        }
+
+        // Actualizar el reloj cada segundo
+        setInterval(updateClock, 1000);
+        // Ejecutar de inmediato al cargar
+        updateClock();
+    </script>
+
+</body>
+</html>
